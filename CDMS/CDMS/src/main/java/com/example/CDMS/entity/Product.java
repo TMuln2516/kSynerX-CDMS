@@ -25,18 +25,13 @@ public class Product {
     String sku;
     String partnerSKU;
     String productName;
-
     Integer assetType;
     Integer serialType;
-
     String unitCode;
     String unitName;
-
     String color;
     String size;
     String description;
-
-    Boolean isExpiryDate;
     Boolean isActive;
 
     @ManyToOne(fetch = FetchType.LAZY)
