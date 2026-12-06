@@ -66,6 +66,7 @@ public class ProductService {
                     .orElseThrow();
             if (productHash.equals(existingProduct.getDataHash())) {
                 log.info("Product unchanged!");
+                return;
             }
 
             existingProduct.setPartnerSKU(productRequest.getPartnerSKU());
