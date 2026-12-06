@@ -15,19 +15,31 @@ The project consists of two Spring Boot services:
 
 Each service uses its own PostgreSQL database. The services communicate through REST APIs and webhooks without accessing each other's databases directly
 
-```text
-                 REST API / Webhook
-+---------------------+  <---------------->  +---------------------+
-|  Inventory Service  |                      |     CDMS Service    |
-|      Port 8081      |                      |      Port 8080      |
-+---------------------+                      +---------------------+
-          |                                             |
-          v                                             v
-+---------------------+                      +---------------------+
-|    inventory_db     |                      |       cdms_db       |
-|     PostgreSQL      |                      |     PostgreSQL      |
-+---------------------+                      +---------------------+
+
+```mermaid
+flowchart TB
+    subgraph Services["Application Services"]
+        Inventory["Inventory Service<br/>Port 8081"]
+        CDMS["CDMS Service<br/>Port 8080"]
+    end
+
+    Inventory <-->|REST API / Webhook| CDMS
+
+    subgraph Databases["PostgreSQL Databases"]
+        InventoryDB[("inventory_db")]
+        CDMSDB[("cdms_db")]
+    end
+
+    Inventory --> InventoryDB
+    CDMS --> CDMSDB
+
+    style Inventory fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+    style CDMS fill:#dcfce7,stroke:#16a34a,color:#166534
+    style InventoryDB fill:#fef3c7,stroke:#d97706,color:#92400e
+    style CDMSDB fill:#fef3c7,stroke:#d97706,color:#92400e
+</mermaid>
 ```
+
 
 ## 3. Tech Stack and Open-Source Libraries
 
