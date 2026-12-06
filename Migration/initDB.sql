@@ -1,0 +1,2 @@
+CREATE DATABASE cdms_db;
+CREATE DATABASE inventory_db;

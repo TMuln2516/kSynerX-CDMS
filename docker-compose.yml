@@ -1,0 +1,72 @@
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: "123456"
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./Migration/initDB.sql:/docker-entrypoint-initdb.d/initDB.sql
+    networks:
+      - kSynerX
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  cdms:
+    build:
+      context: ./CDMS/CDMS
+      dockerfile: Dockerfile
+    image: cdms:0.0.1
+    container_name: cdms
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/cdms_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: "123456"
+      TZ: Asia/Ho_Chi_Minh
+      JAVA_TOOL_OPTIONS: "-Duser.timezone=Asia/Ho_Chi_Minh"
+    networks:
+      - kSynerX
+
+  inventory:
+    build:
+      context: ./Inventory/Inventory
+      dockerfile: Dockerfile
+    image: inventory:0.0.1
+    container_name: inventory
+    restart: always
+    depends_on:
+      cdms:
+        condition: service_started
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/inventory_db
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: "123456"
+      CDMS_WEBHOOK_URL: http://cdms:8080/api//v1/webhooks/products/
+      TZ: Asia/Ho_Chi_Minh
+      JAVA_TOOL_OPTIONS: "-Duser.timezone=Asia/Ho_Chi_Minh"
+    networks:
+      - kSynerX
+
+volumes:
+  postgres_data:
+
+networks:
+  kSynerX:
+    external: true
+    name: kSynerX

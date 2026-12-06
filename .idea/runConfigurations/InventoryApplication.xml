@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="InventoryApplication" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.example.inventory.InventoryApplication" />
+    <module name="inventory" />
+    <option name="VM_PARAMETERS" value="-Duser.timezone=Asia/Ho_Chi_Minh-Duser.timezone=Asia/Ho_Chi_Minh" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

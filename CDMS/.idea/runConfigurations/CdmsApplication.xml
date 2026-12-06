@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="CdmsApplication" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.example.CDMS.CdmsApplication" />
+    <module name="CDMS" />
+    <option name="VM_PARAMETERS" value="-Duser.timezone=Asia/Ho_Chi_Minh" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
