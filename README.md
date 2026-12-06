@@ -143,11 +143,11 @@ When a product is created or updated in Inventory, the Inventory Service sends a
 | Inventory-to-CDMS Webhook | Implemented |
 | Product Synchronization | Implemented |
 | Docker Compose Deployment | Implemented |
+| Scheduled Data Synchronization | Implemented |
 | Excel Upload | Not Implemented |
 | Faker Data Generation | Not Implemented |
 | Concurrent Request Testing | Not Implemented |
 | Webhook Retry Mechanism | Not Implemented |
-| Scheduled Data Synchronization | Not Implemented |
 
 ## 8. Database Schema
 
